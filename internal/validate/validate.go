@@ -38,7 +38,7 @@ func ReadDimensions(path string) (width, height int, err error) {
 // CheckResolution reports whether dimensions meet the minimum thresholds.
 // A threshold of 0 disables the corresponding dimension check.
 func CheckResolution(width, height, minWidth, minHeight int) bool {
-	if minWidth > 0 && width <= minWidth {
+	if minWidth > 0 && width < minWidth {
 		return false
 	}
 	if minHeight > 0 && height < minHeight {
